@@ -1,0 +1,47 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:grudges="clr-namespace:Content.Client._Starlight.Grudges"
+                      Title="{Loc 'grudge-book-title'}"
+                      MinSize="700 450"
+                      SetSize="900 535">
+    <LayoutContainer InheritChildMeasure="False">
+        <TextureRect Name="BookArt"
+                     TexturePath="/Textures/_Starlight/Interface/Grudges/open-book.png"
+                     Stretch="Scale" CanShrink="True" MouseFilter="Ignore"
+                     LayoutContainer.AnchorRight="1" LayoutContainer.AnchorBottom="1" />
+
+        <BoxContainer Name="RulesPage" Orientation="Vertical" SeparationOverride="8"
+                      LayoutContainer.AnchorLeft="0.13" LayoutContainer.AnchorRight="0.485"
+                      LayoutContainer.AnchorTop="0.12" LayoutContainer.AnchorBottom="0.845"
+                      LayoutContainer.GrowHorizontal="Constrain" LayoutContainer.GrowVertical="Constrain">
+            <Label Name="RulesTitle" Text="{Loc 'grudge-book-rules-heading'}" StyleClasses="LabelHeadingBigger" />
+            <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer Name="Rules" Orientation="Vertical" SeparationOverride="14"
+                              VerticalAlignment="Top" HorizontalExpand="True" />
+            </ScrollContainer>
+        </BoxContainer>
+
+        <BoxContainer Name="GrudgesPage" Orientation="Vertical" SeparationOverride="6"
+                      LayoutContainer.AnchorLeft="0.535" LayoutContainer.AnchorRight="0.88"
+                      LayoutContainer.AnchorTop="0.12" LayoutContainer.AnchorBottom="0.845"
+                      LayoutContainer.GrowHorizontal="Constrain" LayoutContainer.GrowVertical="Constrain">
+            <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                <Label Name="TargetHeading" Text="{Loc 'grudge-book-target-heading'}" ClipText="True" />
+                <RichTextLabel Name="TargetName" RectClipContent="True" />
+            </BoxContainer>
+            <ScrollContainer Name="GrudgeScroll" HScrollEnabled="False" VScrollEnabled="True"
+                             VScrollBarHidden="False" ReserveScrollbarSpace="True" VerticalExpand="True">
+                <BoxContainer Name="Entries" Orientation="Vertical" HorizontalExpand="True" />
+            </ScrollContainer>
+
+            <Label Name="Prompt" ClipText="True" />
+            <Label Name="Status" Visible="False" ClipText="True" />
+            <BoxContainer SeparationOverride="6">
+                <LineEdit Name="Draft" HorizontalExpand="True" SetHeight="32" />
+                <grudges:GrudgeBookButton Name="Submit" />
+                <grudges:GrudgeBookButton Name="Back" Text="{Loc 'grudge-book-redress-cancel'}" Visible="False" />
+            </BoxContainer>
+            <Label Name="CharacterLimit" />
+        </BoxContainer>
+    </LayoutContainer>
+</controls:FancyWindow>

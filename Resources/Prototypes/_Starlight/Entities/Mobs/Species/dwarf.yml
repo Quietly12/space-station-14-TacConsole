@@ -5,6 +5,7 @@
   id: BaseMobDwarf
   abstract: true
   components:
+  - type: GrudgeBook
   # Starlight-start: Languages
   - type: LanguageKnowledge
     speaks:

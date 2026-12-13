@@ -1,0 +1,16 @@
+{
+    "version": 1,
+    "license": "CC0-1.0",
+    "copyright": "Original pixel art created by OpenAI for Quietly12, inspired by the public-domain blackletter G in the 1611 King James Bible.",
+    "size": {
+        "x": 8,
+        "y": 8
+    },
+    "states": [
+        { "name": "gold" },
+        { "name": "orange-red" },
+        { "name": "deep-red" },
+        { "name": "dark-crimson" },
+        { "name": "very-dark-red" }
+    ]
+}
