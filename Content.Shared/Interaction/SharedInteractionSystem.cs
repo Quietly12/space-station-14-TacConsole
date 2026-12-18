@@ -171,7 +171,8 @@ namespace Content.Shared.Interaction
             // Starlight - end
 
             // Starlight: Keep open scanners synced when viewers can't interact.
-            if (!IsPassiveRadarMessage(ev)
+            var passiveRadar = IsPassiveRadarMessage(ev);
+            if (!passiveRadar
                 && !_actionBlockerSystem.CanInteract(interactionActor, ev.Target)
                 && !slottedPAI) // Starlight-edit: PAI's can be slotted into and use console BUIs.
             {
@@ -231,7 +232,10 @@ namespace Content.Shared.Interaction
                 return;
             }
 
-            if (aUiComp.RequiresComplex && !_actionBlockerSystem.CanComplexInteract(interactionActor) && !slottedPAI) // Starlight
+            if (aUiComp.RequiresComplex
+                && !passiveRadar
+                && !_actionBlockerSystem.CanComplexInteract(interactionActor)
+                && !slottedPAI) // Starlight
                 ev.Cancel();
         }
 

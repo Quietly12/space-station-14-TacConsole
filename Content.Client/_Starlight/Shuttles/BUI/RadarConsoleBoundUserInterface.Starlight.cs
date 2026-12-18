@@ -25,8 +25,14 @@ public sealed partial class RadarConsoleBoundUserInterface
             return;
 
         if (_window == null)
+        {
+            // A newer scan can arrive without docking data while the window is opening.
+            update.State.DockingPortStates ??= _pendingState?.DockingPortStates;
             _pendingState = update.State;
+        }
         else
+        {
             UpdateState(update.State);
+        }
     }
 }

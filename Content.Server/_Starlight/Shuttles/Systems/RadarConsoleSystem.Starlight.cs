@@ -13,7 +13,7 @@ public sealed partial class RadarConsoleSystem
     // Reopening the scanner doesn't reset its refresh timer.
     private bool RadarUpdateDue(EntityUid uid, RadarConsoleComponent component)
         => component.LastInterfaceUpdateTime + _activeUpdateInterval < _timing.CurTime &&
-           _uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key);
+            _uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key);
 
     private bool TryGetRadarViewers(EntityUid uid, out List<EntityUid> viewers)
     {
